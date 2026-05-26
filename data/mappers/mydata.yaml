@@ -1,0 +1,13 @@
+# 마이데이터 표준 거래내역 → 표준 스키마
+name: mydata
+description: 마이데이터 표준 거래내역 (당사 데모 기본 양식)
+columns:
+  tx_date: 거래일시
+  merchant: 적요
+  amount: 거래금액         # 지출은 음수, 입금은 양수로 들어옴
+  raw_category: null       # 마이데이터 표준에는 카테고리 없음 → 자동 분류 단계에서 채움
+  tx_type: 거래구분         # 카드 / 자동이체 / 이체 / 입금 등
+  memo: 메모
+amount_sign: signed         # signed(원본 부호 유지) | positive(항상 양수, 모두 지출 처리)
+date_format: "%Y-%m-%d"
+encoding_hint: utf-8

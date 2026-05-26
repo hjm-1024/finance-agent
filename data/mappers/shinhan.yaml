@@ -1,0 +1,13 @@
+# 신한카드 이용내역 → 표준 스키마
+name: shinhan
+description: 신한카드 이용내역 다운로드 양식
+columns:
+  tx_date: 이용일자
+  merchant: 이용가맹점
+  amount: 이용금액         # 항상 양수 (모두 지출)
+  raw_category: 업종
+  tx_type: 승인구분
+  memo: null
+amount_sign: positive       # 모두 지출로 처리 (지출 = +amount → 표준스키마에서는 -로 변환)
+date_format: "%Y-%m-%d"
+encoding_hint: cp949

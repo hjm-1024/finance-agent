@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+
+# 사용자 실제 거래내역은 절대 커밋 금지
+data/raw/*
+!data/raw/.gitkeep
+
+# Chroma 벡터스토어
+.chroma/
+chroma_db/
+
+# 평가 결과
+eval/results/*
+!eval/results/.gitkeep
+.claude/

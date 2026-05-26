@@ -1,0 +1,108 @@
+{
+  "dataset": "사회초년생 재무 보조 에이전트 — 평가용 QA v0.2",
+  "fixture": {
+    "csv": "data/samples/sample_mydata.csv",
+    "salary": 2900000,
+    "salary_day": 25,
+    "months": 1,
+    "period": "2026-04-25 ~ 2026-05-24"
+  },
+  "items": [
+    {
+      "id": "Q1",
+      "type": "consumption_qa",
+      "question": "내 소비에서 가장 많이 쓰는 카테고리가 뭐야?",
+      "expected_facts": ["주거/공과금", "최상위 지출"],
+      "expected_tool": "consumption_analyzer",
+      "expected_sources": []
+    },
+    {
+      "id": "Q2",
+      "type": "consumption_qa",
+      "question": "식비가 권장보다 많은 편이야?",
+      "expected_facts": ["식비", "권장 13%", "비교", "권장 또는 경고선"],
+      "expected_tool": "consumption_analyzer",
+      "expected_sources": ["consumption_benchmark_v1.1.xlsx"]
+    },
+    {
+      "id": "Q3",
+      "type": "consumption_qa",
+      "question": "한 달에 추가로 얼마나 더 저축할 수 있을까?",
+      "expected_facts": ["절약 가능액", "원"],
+      "expected_tool": "consumption_analyzer",
+      "expected_sources": []
+    },
+    {
+      "id": "Q4",
+      "type": "saving_advice",
+      "question": "월급 290만원에서 저축 비율 20%를 사수하려면 어떤 통장 구조를 쓰면 좋아?",
+      "expected_facts": ["통장 쪼개기", "50/30/20", "고정비/생활비/저축"],
+      "expected_tool": null,
+      "expected_sources": ["saving_guide.md"]
+    },
+    {
+      "id": "Q5",
+      "type": "saving_advice",
+      "question": "구독 서비스 비용을 어떻게 점검하면 좋아?",
+      "expected_facts": ["3개월 미사용 해지", "중복 구독", "점검"],
+      "expected_tool": null,
+      "expected_sources": ["saving_guide.md"]
+    },
+    {
+      "id": "Q6",
+      "type": "tax_explain",
+      "question": "연금저축이랑 IRP는 뭐가 달라?",
+      "expected_facts": ["한도 600만/900만", "안전자산 30%", "중도인출"],
+      "expected_tool": null,
+      "expected_sources": ["tax_guide_2026.docx", "tax_saving.md"]
+    },
+    {
+      "id": "Q7",
+      "type": "tax_explain",
+      "question": "내 연봉이 3500만원인데 연금저축에 600만원 넣으면 얼마 돌려받아?",
+      "expected_facts": ["16.5%", "99만원", "총급여 5500만 이하"],
+      "expected_tool": "tax_saving_calculator",
+      "expected_sources": ["tax_saving.md"]
+    },
+    {
+      "id": "Q8",
+      "type": "tax_explain",
+      "question": "ISA는 어떤 사람한테 적합해?",
+      "expected_facts": ["3년 의무가입", "비과세 200만/400만", "중기 자금"],
+      "expected_tool": null,
+      "expected_sources": ["tax_guide_2026.docx", "tax_saving.md"]
+    },
+    {
+      "id": "Q9",
+      "type": "term_explain",
+      "question": "기준금리가 뭐야? 지금 얼마야?",
+      "expected_facts": ["한국은행", "2.75%", "통화정책"],
+      "expected_tool": null,
+      "expected_sources": ["economic_terms.md", "economy_terms_800.pdf"]
+    },
+    {
+      "id": "Q10",
+      "type": "term_explain",
+      "question": "실질금리가 무슨 뜻이야?",
+      "expected_facts": ["명목금리", "물가상승률", "구매력"],
+      "expected_tool": null,
+      "expected_sources": ["economic_terms.md", "economy_terms_800.pdf"]
+    },
+    {
+      "id": "Q11",
+      "type": "term_explain",
+      "question": "복리와 단리의 차이가 뭐야?",
+      "expected_facts": ["이자", "원금", "복리", "단리"],
+      "expected_tool": null,
+      "expected_sources": ["economic_terms.md", "economy_terms_800.pdf"]
+    },
+    {
+      "id": "Q12",
+      "type": "tax_explain",
+      "question": "2026년 기준 근로소득세 신고할 때 뭘 준비해야 해?",
+      "expected_facts": ["근로소득", "연말정산", "세금"],
+      "expected_tool": null,
+      "expected_sources": ["tax_guide_2026.docx", "tax_saving.md"]
+    }
+  ]
+}
